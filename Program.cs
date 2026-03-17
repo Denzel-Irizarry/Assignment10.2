@@ -5,7 +5,9 @@
         static void Main(string[] args)
         {
             int[] inputOne = { 2, -1, 3, -3, 10, -200 };
-            var resultOne = inputOne.Where(x => x > 0);
+            var resultOne = from number in inputOne
+                            where number > 0
+                            select number;
             Console.WriteLine("These are all the positive numbers: ");
             foreach (var item in resultOne)
             {
@@ -21,7 +23,10 @@
                 new Employee(){ Name = "Alice", Age = 28, salary = 70000 },
                 new Employee(){ Name = "Tom", Age = 40, salary = 45000 }
             };
-            var resultTwo = employees.Where(x => x.Age > 30 && x.salary > 50000);
+            //var resultTwo = employees.Where(x => x.Age > 30 && x.salary > 50000);
+            var resultTwo =from employee in employees
+                            where employee.Age > 30 && employee.salary > 50000
+                            select employee;
             Console.WriteLine("These are the employees who are older than 30 and have a salary greater than 50000");
             foreach (var item in resultTwo)
             {
